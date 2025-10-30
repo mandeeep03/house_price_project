@@ -1,4 +1,3 @@
-# src/visualization.py
 import matplotlib.pyplot as plt
 import seaborn as sns
 import pandas as pd
@@ -11,7 +10,6 @@ def plot_actual_vs_predicted(model, df, target="SalePrice", save_path="reports/a
     X = df.drop(columns=[target])
     y_true = df[target]
     y_pred = model.predict(X)
-
     plt.figure(figsize=(8,6))
     plt.scatter(y_true, y_pred, alpha=0.7)
     plt.plot([y_true.min(), y_true.max()], [y_true.min(), y_true.max()], 'r--')
@@ -27,7 +25,6 @@ def plot_feature_importance(model, feature_names, save_path="reports/feature_imp
     if hasattr(model, "feature_importances_"):
         importance = model.feature_importances_
         feat_imp = pd.Series(importance, index=feature_names).sort_values(ascending=False)
-
         plt.figure(figsize=(10,6))
         sns.barplot(x=feat_imp.values, y=feat_imp.index)
         plt.title("Feature Importance")
@@ -44,7 +41,6 @@ def plot_clusters_pca(df, cluster_labels, save_path="reports/cluster_pca.png"):
     from sklearn.decomposition import PCA
     pca = PCA(n_components=2)
     X_pca = pca.fit_transform(df)
-
     plt.figure(figsize=(8,6))
     sns.scatterplot(x=X_pca[:,0], y=X_pca[:,1], hue=cluster_labels, palette="tab10")
     plt.title("Clusters Visualized with PCA")
